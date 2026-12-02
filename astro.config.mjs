@@ -3,9 +3,9 @@
 
 import { defineConfig } from "astro/config";
 
-// SITE_URL and BASE_PATH let the same build serve GitHub Pages or a custom domain, default techroka.github.io at /.
+// SITE_URL and BASE_PATH let the same build serve GitHub Pages or a custom domain, default https://techroka.com at /.
 export default defineConfig({
-  site: process.env.SITE_URL ?? "https://techroka.github.io",
+  site: process.env.SITE_URL ?? "https://techroka.com",
   base: process.env.BASE_PATH ?? "/",
   trailingSlash: "ignore",
 });
