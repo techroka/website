@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="brand/techroka-social.png" alt="Techroka: a Malaysian lab for exploring technology in the open" width="640">
+</p>
+
 # Techroka website
 
 The Techroka landing page: a static [Astro](https://astro.build) site with no
