@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="brand/techroka-social.png" alt="Techroka: a Malaysian lab for exploring technology in the open" width="640">
-</p>
+<img src="brand/readme-banner.png" alt="Techroka: a Malaysian lab for exploring technology in the open" width="100%">
 
 # Techroka website
 
