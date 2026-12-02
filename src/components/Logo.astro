@@ -1,0 +1,61 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 The Techroka Authors
+---
+
+<span class="logo">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <polygon class="s1" points="1.5,19.07 16,27.44 16,23.53 1.5,15.16"></polygon>
+    <polygon class="s2" points="30.5,19.07 16,27.44 16,23.53 30.5,15.16"></polygon>
+    <polygon class="t" points="16,6.79 30.5,15.16 16,23.53 1.5,15.16"></polygon>
+    <polygon class="s1" points="6.33,15.16 16,20.74 16,16.84 6.33,11.26"></polygon>
+    <polygon class="s2" points="25.67,15.16 16,20.74 16,16.84 25.67,11.26"></polygon>
+    <polygon class="t" points="16,5.68 25.67,11.26 16,16.84 6.33,11.26"></polygon>
+    <polygon class="a1" points="11.17,11.26 16,14.05 16,10.14 11.17,7.35"></polygon>
+    <polygon class="a2" points="20.83,11.26 16,14.05 16,10.14 20.83,7.35"></polygon>
+    <polygon class="a" points="16,4.56 20.83,7.35 16,10.14 11.17,7.35"></polygon>
+  </svg>
+  <span>Techroka</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .t {
+    fill: color-mix(in srgb, var(--ink) 10%, var(--bg));
+  }
+
+  .s1 {
+    fill: var(--ink);
+  }
+
+  .s2 {
+    fill: var(--ink-2);
+  }
+
+  .a {
+    fill: var(--accent);
+  }
+
+  .a1 {
+    fill: color-mix(in srgb, var(--accent) 78%, #000);
+  }
+
+  .a2 {
+    fill: color-mix(in srgb, var(--accent) 60%, #000);
+  }
+</style>

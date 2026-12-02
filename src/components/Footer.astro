@@ -1,0 +1,132 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 The Techroka Authors
+
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { file, links, org } from "../data/site";
+
+const groups = [
+  {
+    title: "Projects",
+    links: [
+      { label: "QSafe", href: links.qsafe },
+      { label: "Teras", href: links.teras },
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      { label: "Contributing", href: file("qsafe", "CONTRIBUTING.md") },
+      { label: "Code of conduct", href: file("qsafe", "CODE_OF_CONDUCT.md") },
+      { label: "Security policy", href: file("qsafe", "SECURITY.md") },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Apache License 2.0", href: file("qsafe", "LICENSE") },
+      { label: "Acceptable use", href: file("qsafe", "AUP.md") },
+      { label: "Trademarks", href: file("qsafe", "TRADEMARKS.md") },
+    ],
+  },
+];
+---
+
+<footer class="row">
+  <div class="grid pad">
+    <div class="about">
+      <Logo />
+      <p>From <i lang="ms">teroka teknologi</i>: exploring technology, in the open.</p>
+    </div>
+    {
+      groups.map((g) => (
+        <nav aria-label={g.title}>
+          <h2>{g.title}</h2>
+          <ul role="list">
+            {g.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="legal pad">
+    <p>Copyright 2026 The Techroka Authors</p>
+    <a href={org} aria-label="Techroka on GitHub"><Icon name="github" /></a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    font-size: var(--step--1);
+  }
+
+  .grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+    padding-block: 3rem;
+  }
+
+  @media (min-width: 46rem) {
+    .grid {
+      grid-template-columns: 2fr repeat(3, 1fr);
+    }
+  }
+
+  .about p {
+    margin-top: 0.8rem;
+    max-width: 30ch;
+    color: var(--muted);
+  }
+
+  h2 {
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.9rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  ul a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .legal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--step--2);
+  }
+
+  .legal a {
+    display: grid;
+    color: var(--muted);
+  }
+
+  .legal a:hover {
+    color: var(--ink);
+  }
+
+  .legal :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+</style>
