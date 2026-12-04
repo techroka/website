@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Isometric figure
+ * Guide: The Techroka illustration style: flat boxes seen from above at 30 degrees. Build one with isoFigure() from iso.js. Tones are base, hot (teal), bad, ink and ghost (dashed outline). A piece with a pick value is clickable. Set --iso-top, --iso-left, --iso-right and --iso-edge on the container to recolour the base tone.
+ * Usage:
+ *   el.innerHTML = isoFigure({ label: "Two specialists", pieces: [
+ *     { pick: "a", title: "Commit subject", sub: "packed", boxes: [block(0, 0, 1, 1, 1.2, "hot")] },
+ *     { title: "New", boxes: [block(2, -2, 1, 1, 0.7, "ghost")] },
+ *   ] });
+ */
+
+.iso {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.iso polygon {
+  stroke: var(--iso-edge, var(--line-strong));
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+
+.iso .base .t { fill: var(--iso-top, var(--surface)); }
+.iso .base .l { fill: var(--iso-left, var(--line)); }
+.iso .base .r { fill: var(--iso-right, var(--line-strong)); }
+.iso .hot .t { fill: var(--accent); }
+.iso .hot .l { fill: color-mix(in srgb, var(--accent) 78%, #000); }
+.iso .hot .r { fill: color-mix(in srgb, var(--accent) 60%, #000); }
+.iso .bad .t { fill: var(--bad); }
+.iso .bad .l { fill: color-mix(in srgb, var(--bad) 78%, #000); }
+.iso .bad .r { fill: color-mix(in srgb, var(--bad) 60%, #000); }
+.iso .ink .t { fill: var(--ink-2); }
+.iso .ink .l { fill: color-mix(in srgb, var(--ink-2) 78%, #000); }
+.iso .ink .r { fill: color-mix(in srgb, var(--ink-2) 60%, #000); }
+
+.iso .ghost polygon {
+  fill: transparent;
+  stroke: var(--muted);
+  stroke-dasharray: 4 4;
+}
+
+.iso .rail {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.iso-t,
+.iso-s {
+  text-anchor: middle;
+}
+
+.iso-t {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.iso-s {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.iso .piece[data-pick] {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.iso .piece[data-pick]:hover {
+  transform: translateY(-3px);
+}
+
+.iso .piece.busy {
+  animation: breathe 1.1s ease-in-out infinite;
+}

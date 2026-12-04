@@ -1,0 +1,68 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Choice
+ * Guide: One of several large options. The radio mark and the soft teal both show the pick, so colour is not the only signal.
+ * Usage:
+ *   <button class="choice" type="button" aria-pressed="true"><span class="radio" aria-hidden="true"></span>
+ *     <span class="choice-main"><strong>qwen2.5:3b</strong><span>1.9 GB</span></span></button>
+ */
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.choice:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.choice[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.radio {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.22rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.choice[aria-pressed="true"] .radio {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 42%, var(--surface) 48%);
+}
+
+.choice-main {
+  display: grid;
+  min-width: 0;
+}
+
+.choice-main strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.choice-main span {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--muted);
+}

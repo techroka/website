@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Checkbox, radio and switch
+ * Guide: A checkbox turns one thing on, radios pick one of a few, a switch changes a setting at once without a save button. Always wrap the input and its words in one label.
+ * Usage:
+ *   <label class="check"><input type="checkbox" checked><span>Mask the prompt</span></label>
+ *   <label class="check"><input type="radio" name="size" checked><span>Small</span></label>
+ *   <label class="check switch"><input type="checkbox" role="switch"><span>Thinking</span></label>
+ */
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.check input {
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 4px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.check input[type="radio"] {
+  border-radius: 50%;
+}
+
+.check input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.check:not(.switch) input[type="checkbox"]:checked::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.3rem;
+  border-left: 2px solid var(--bg);
+  border-bottom: 2px solid var(--bg);
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.check input[type="radio"]:checked {
+  background: radial-gradient(circle, var(--accent) 0 42%, var(--surface) 48%);
+}
+
+.check:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.switch input {
+  position: relative;
+  width: 2.1rem;
+  height: 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 0.15s;
+}
+
+.switch input:checked::before {
+  transform: translateX(0.9rem);
+}

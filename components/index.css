@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Index
+ * Guide: Imports every component in the order it must load: tokens, base, then the parts. Import single files instead when a page needs only a few.
+ * Usage:
+ *   @import "../../components/index.css";
+ */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./icon.css";
+@import "./text.css";
+@import "./button.css";
+@import "./link.css";
+@import "./field.css";
+@import "./check.css";
+@import "./slider.css";
+@import "./file.css";
+@import "./select.css";
+@import "./search.css";
+@import "./segmented.css";
+@import "./tabs.css";
+@import "./tag.css";
+@import "./status.css";
+@import "./section.css";
+@import "./card.css";
+@import "./choice.css";
+@import "./rows.css";
+@import "./table.css";
+@import "./code.css";
+@import "./checklist.css";
+@import "./route.css";
+@import "./cells.css";
+@import "./breadcrumb.css";
+@import "./pagination.css";
+@import "./feedback.css";
+@import "./skeleton.css";
+@import "./tooltip.css";
+@import "./menu.css";
+@import "./dialog.css";
+@import "./chart.css";
+@import "./iso.css";
+@import "./theme.css";
+@import "./shell.css";

@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Feedback
+ * Guide: Warn for something to fix, empty for nothing here yet, bar for progress. A toast is a short notice that leaves by itself; call toast() from toast.js. Every message says what to do next.
+ * Usage:
+ *   <p class="warn">Held-out loss climbed. Add examples.</p>
+ *   <p class="empty">No tests yet. Tests are the gate before sending.</p>
+ *   <div class="bar"><i style="width:62%"></i></div>
+ *   toast("Copied"); toast("Ollama is not answering.", { tone: "bad" });
+ */
+
+.warn {
+  padding: 0.55rem 0.75rem;
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+  border-radius: var(--radius-control);
+}
+
+.empty {
+  padding: 1rem 1.1rem;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+}
+
+.bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.toasts {
+  position: fixed;
+  inset: auto auto 1.25rem var(--pad);
+  margin: 0;
+  padding: 0;
+  max-width: min(32rem, calc(100vw - 2 * var(--pad)));
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.toasts:popover-open {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.toast {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.toast.good {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.toast.bad {
+  color: var(--bad);
+  background: var(--bad-soft);
+  border-color: color-mix(in srgb, var(--bad) 40%, transparent);
+}

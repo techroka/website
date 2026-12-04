@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Search field
+ * Guide: Filters what is already on the page. For picking one item from a long list, use a select with data-search instead.
+ * Usage:
+ *   <label class="search"><span class="sr">Search skills</span><svg class="ic">...</svg><input type="search" placeholder="Search skills"></label>
+ */
+
+.search {
+  position: relative;
+  display: block;
+}
+
+.search > .ic {
+  position: absolute;
+  top: 50%;
+  left: 0.7rem;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search input {
+  padding-left: 2.1rem;
+}

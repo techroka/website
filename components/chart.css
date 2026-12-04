@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Line chart
+ * Guide: A small trend over steps: one or two lines, no axes to read exactly. Build it with lineChart() from chart.js, which returns the SVG. The primary line is ink; the one to watch is teal with dots.
+ * Usage:
+ *   el.innerHTML = lineChart({ label: "Loss", note: "iteration 60 of 200", span: 200, series: [
+ *     { name: "training loss", points: [[0, 3.1], [30, 1.4]] },
+ *     { name: "held-out loss", points: [[0, 3.7], [30, 1.8]], tone: "accent", dots: true },
+ *   ] });
+ */
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chart text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.chart .grid {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.chart polyline {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart polyline.accent {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.chart circle.accent,
+.chart text.accent {
+  fill: var(--accent);
+}

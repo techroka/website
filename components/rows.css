@@ -1,0 +1,124 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Rows
+ * Guide: A long list where each item collapses to one line and opens to edit. Built on details, so it works without script. .step is a row that does not open.
+ * Usage:
+ *   <div class="rows"><details class="row">
+ *     <summary><span class="row-n">01</span><span class="row-text"><b>Input</b><i>answer</i></span><svg class="ic">...</svg></summary>
+ *     <div class="row-body"><label class="io"><span>In</span><textarea></textarea></label></div>
+ *   </details></div>
+ */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.rows > * + * {
+  border-top: 1px solid var(--line);
+}
+
+.row > summary,
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+}
+
+.row > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.row > summary::-webkit-details-marker {
+  display: none;
+}
+
+.row > summary:hover,
+.row[open] > summary {
+  background: var(--bg-subtle);
+}
+
+.row[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.row > summary > .ic {
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.row[open] > summary > .ic {
+  transform: rotate(180deg);
+}
+
+.row-n {
+  flex: none;
+  min-width: 1.3rem;
+}
+
+.row-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.row-text b,
+.row-text i {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.row-text b {
+  font-weight: 400;
+}
+
+.row-text i {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-style: normal;
+  color: var(--muted);
+}
+
+.row-text i:empty {
+  display: none;
+}
+
+.row-body {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem;
+}
+
+.io {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.io > span {
+  padding-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.step strong {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

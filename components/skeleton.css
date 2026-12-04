@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Skeleton
+ * Guide: Holds the place of content that is still loading, in roughly its final shape, so the page does not jump. Set the width inline. Mark the loading region aria-busy.
+ * Usage:
+ *   <div aria-busy="true"><span class="skeleton" style="width:40%"></span><span class="skeleton" style="width:85%"></span></div>
+ */
+
+.skeleton {
+  display: block;
+  height: 0.9em;
+  margin-block: 0.45em;
+  border-radius: 6px;
+  background: var(--line);
+  animation: breathe 1.4s ease-in-out infinite;
+}

@@ -1,0 +1,642 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 The Techroka Authors
+
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../../components/index.css";
+
+const sources = import.meta.glob<string>("../../components/*.css", { query: "?raw", import: "default", eager: true });
+const guideOf = (file: string) => /\* Guide: (.*)/.exec(sources[`../../components/${file}`] ?? "")?.[1] ?? "";
+
+const home = import.meta.env.BASE_URL;
+const ic = (path: string) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const plus = ic("M12 5v14M5 12h14");
+const cross = ic("M6 6l12 12M18 6 6 18");
+const check = ic("m5 12.5 4.5 4.5L19 7.5");
+const down = ic("m6 9 6 6 6-6");
+const copy = ic("M9 9h10v10H9zM15 5H5v10");
+const dots = ic("M5 12h.01M12 12h.01M19 12h.01");
+const lens = ic("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4");
+const arrow = ic("m9 6 6 6-6 6");
+const upload = ic("M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3");
+const swatch = (name: string) => `<div><i style="background:var(--${name})"></i><span class="mono">--${name}</span></div>`;
+
+interface Example {
+  id: string;
+  title: string;
+  file: string;
+  script?: string;
+  html: string;
+  code?: string;
+}
+
+const examples: Example[] = [
+  {
+    id: "tokens",
+    title: "Tokens",
+    file: "tokens.css",
+    html: `<div class="swatches">${["bg", "bg-subtle", "surface", "line", "line-strong", "muted", "ink-2", "ink", "accent", "accent-soft", "bad", "bad-soft", "warn", "warn-soft"].map(swatch).join("")}</div>`,
+    code: `color: var(--ink);\nbackground: var(--surface);\nborder: 1px solid var(--line);\nborder-radius: var(--radius-card);`,
+  },
+  {
+    id: "icon",
+    title: "Icon",
+    file: "icon.css",
+    html: `<div class="chips" style="font-size:1.25rem">${plus}${cross}${check}${down}${copy}${dots}${lens}</div>`,
+    code: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+  },
+  {
+    id: "text",
+    title: "Text labels",
+    file: "text.css",
+    html: `<p class="kicker">Commit subject · version c14aad</p>
+<p class="lead">A lead introduces. <strong>Key words</strong> can be stronger.</p>
+<p class="note">A note explains.</p>
+<p><span class="ch-n">02</span> <span class="mono">qwen2.5:3b · Ollama</span></p>`,
+  },
+  {
+    id: "button",
+    title: "Button",
+    file: "button.css",
+    html: `<div class="chips">
+  <button class="button" type="button">Run</button>
+  <button class="button ghost" type="button">${plus}Add</button>
+  <button class="button ghost danger" type="button">Delete</button>
+  <button class="button danger" type="button">Delete for good</button>
+  <button class="button ghost small" type="button">Small</button>
+  <button class="button" type="button" disabled>Disabled</button>
+  <button class="tool" type="button" aria-label="Remove" data-tip="Remove">${cross}</button>
+</div>`,
+  },
+  {
+    id: "link",
+    title: "Link",
+    file: "link.css",
+    html: `<p>Read <a class="inline-link" href="#link">the contributing guide</a> first.</p>
+<p><a class="arrow-link" href="#link">View on GitHub ${arrow}</a></p>`,
+  },
+  {
+    id: "field",
+    title: "Field",
+    file: "field.css",
+    html: `<label class="field"><span>Name</span><input placeholder="Invoice fields"></label>
+<label class="field"><span>Instructions</span><textarea rows="2">Reply with one line.</textarea><small>Sent on every call.</small></label>
+<div class="fields two">
+  <label class="field"><span>Examples</span><input type="number" value="4"></label>
+  <label class="field"><span>Max tokens</span><input type="number" value="512"></label>
+</div>`,
+  },
+  {
+    id: "check",
+    title: "Checkbox, radio and switch",
+    file: "check.css",
+    html: `<div class="chips">
+  <label class="check"><input type="checkbox" checked><span>Mask the prompt</span></label>
+  <label class="check"><input type="checkbox"><span>Keep checkpoints</span></label>
+</div>
+<div class="chips">
+  <label class="check"><input type="radio" name="demo-size" checked><span>4-bit</span></label>
+  <label class="check"><input type="radio" name="demo-size"><span>6-bit</span></label>
+  <label class="check"><input type="radio" name="demo-size" disabled><span>8-bit</span></label>
+</div>
+<label class="check switch"><input type="checkbox" role="switch" checked><span>Thinking</span></label>`,
+  },
+  {
+    id: "slider",
+    title: "Slider",
+    file: "slider.css",
+    script: "slider.js",
+    html: `<label class="field"><span>Temperature</span>
+  <span class="slider"><input type="range" min="0" max="2" step="0.1" value="0.2"><output>0.2</output></span>
+</label>`,
+  },
+  {
+    id: "file",
+    title: "File input",
+    file: "file.css",
+    script: "file.js",
+    html: `<label class="file"><input type="file" accept=".tgz,application/gzip" aria-describedby="demo-file-hint">${upload}
+  <span class="file-text"><b>Choose a file</b> or drop it here<small id="demo-file-hint">.koloni-workflow.tgz</small></span>
+  <span class="file-name">No file chosen</span>
+</label>
+<div class="inline"><input type="file" aria-label="Workflow file to import"><button class="button ghost" type="button">Import</button></div>`,
+  },
+  {
+    id: "select",
+    title: "Select",
+    file: "select.css",
+    script: "select.js",
+    html: `<div class="fields two">
+  <label class="field"><span>Check</span>
+    <select>
+      <option>contains</option>
+      <option>equals</option>
+      <option selected>regex</option>
+      <option>json</option>
+    </select>
+  </label>
+  <label class="field"><span>Model, with a filter</span>
+    <select data-search>
+      <option>qwen2.5:3b</option>
+      <option>qwen2.5:7b</option>
+      <option>gemma3:4b</option>
+      <option>llama3.2:3b</option>
+      <option>mistral:7b</option>
+      <option>phi4:14b</option>
+    </select>
+  </label>
+</div>`,
+  },
+  {
+    id: "search",
+    title: "Search field",
+    file: "search.css",
+    html: `<label class="search"><span class="sr">Search skills</span>${lens}<input type="search" placeholder="Search skills"></label>`,
+  },
+  {
+    id: "segmented",
+    title: "Segmented control",
+    file: "segmented.css",
+    html: `<div class="seg" role="group" aria-label="Runtime">
+  <button type="button" aria-pressed="true">Ollama</button>
+  <button type="button" aria-pressed="false">MLX</button>
+</div>`,
+  },
+  {
+    id: "tabs",
+    title: "Tabs",
+    file: "tabs.css",
+    html: `<nav class="tabs" aria-label="Rooms">
+  <a href="#tabs">Lebah</a>
+  <a href="#tabs" aria-current="page">Model</a>
+  <a href="#tabs">Train</a>
+  <a href="#tabs">Test</a>
+</nav>`,
+  },
+  {
+    id: "tag",
+    title: "Tag",
+    file: "tag.css",
+    html: `<div class="chips">
+  <span class="tag">post-quantum</span>
+  <span class="tag">tls<button type="button" aria-label="Remove tls">${cross}</button></span>
+</div>`,
+  },
+  {
+    id: "status",
+    title: "Status",
+    file: "status.css",
+    html: `<div class="chips">
+  <span class="pill">draft</span>
+  <span class="pill good">tested</span>
+  <span class="pill bad">fail</span>
+  <span class="led"></span><span class="led good"></span><span class="led bad"></span><span class="led busy"></span>
+  <span class="dots"><i class="good"></i><i class="good"></i><i class="bad"></i><i></i></span>
+</div>`,
+  },
+  {
+    id: "section",
+    title: "Section header",
+    file: "section.css",
+    html: `<header class="sec"><span class="ch-n">02</span><h2>Examples</h2><span class="sec-count">12</span>
+  <div class="sec-actions"><button class="button ghost small" type="button">${plus}Add</button></div>
+</header>`,
+  },
+  {
+    id: "card",
+    title: "Card and panel",
+    file: "card.css",
+    html: `<div class="card" data-on="true"><button class="cardmain" type="button" aria-pressed="true">
+  <span class="card-top"><strong>Commit subject</strong><span class="pill good">packed</span></span>
+  <span class="card-job">Turn a change description into one commit subject line.</span>
+  <span class="card-foot"><span class="mono">qwen2.5:3b · Ollama</span><span class="dots"><i class="good"></i><i class="good"></i><i class="good"></i><i></i></span></span>
+</button></div>
+<div class="panel"><div class="card-top"><strong>Adapter attached</strong><span class="pill good">in use</span></div>
+  <dl class="mini"><div><dt>Rows</dt><dd>10, plus 2 held out</dd></div><div><dt>Held-out loss</dt><dd>1.33</dd></div></dl>
+</div>`,
+  },
+  {
+    id: "choice",
+    title: "Choice",
+    file: "choice.css",
+    html: `<button class="choice" type="button" aria-pressed="true"><span class="radio"></span><span class="choice-main"><strong>qwen2.5:3b</strong><span>1.9 GB · 3.1B Q4_K_M</span></span></button>
+<button class="choice" type="button" aria-pressed="false"><span class="radio"></span><span class="choice-main"><strong>agentcenter-local:latest</strong><span>1.9 GB</span></span></button>`,
+  },
+  {
+    id: "rows",
+    title: "Rows",
+    file: "rows.css",
+    html: `<div class="rows">
+  <details class="row" open>
+    <summary><span class="row-n">01</span><span class="row-text"><b>Added a retry to the invoice export job.</b><i>fix(billing): retry invoice export</i></span><span class="pill good">in prompt</span>${down}</summary>
+    <div class="row-body">
+      <label class="io"><span>In</span><textarea rows="2">Added a retry to the invoice export job.</textarea></label>
+      <label class="io"><span>Out</span><textarea rows="1">fix(billing): retry invoice export</textarea></label>
+    </div>
+  </details>
+  <details class="row">
+    <summary><span class="led good"></span><span class="row-text"><b>Fixed a crash in the uploads module.</b><i>regex ^fix\\(uploads\\)</i></span><span class="pill good">pass</span>${down}</summary>
+    <div class="row-body"><p class="note">Closed rows keep their fields in the page.</p></div>
+  </details>
+</div>`,
+  },
+  {
+    id: "table",
+    title: "Table",
+    file: "table.css",
+    script: "table.js",
+    html: `<div class="table-wrap"><table class="table">
+  <thead><tr>
+    <th aria-sort="none"><button type="button">Host</button></th>
+    <th aria-sort="none"><button type="button">Key exchange</button></th>
+    <th class="num" aria-sort="none"><button type="button">Findings</button></th>
+  </tr></thead>
+  <tbody>
+    <tr><td>api.example.my</td><td>X25519</td><td class="num">12</td></tr>
+    <tr><td>mail.example.my</td><td>RSA 2048</td><td class="num">31</td></tr>
+    <tr><td>www.example.my</td><td>X25519MLKEM768</td><td class="num">2</td></tr>
+  </tbody>
+</table></div>`,
+  },
+  {
+    id: "code",
+    title: "Code",
+    file: "code.css",
+    html: `<figure class="code-card"><figcaption><span>Terminal</span><button class="tool" type="button" aria-label="Copy Terminal" data-tip="Copy">${copy}</button></figcaption>
+<pre>koloni lebah run commit-subject "your input"</pre></figure>`,
+  },
+  {
+    id: "checklist",
+    title: "Checklist",
+    file: "checklist.css",
+    html: `<ul class="gate">
+  <li class="ok"><span class="tick">${check}</span><span>A base model is chosen</span><span class="sr">done</span></li>
+  <li class="no"><span class="tick">${cross}</span><span>Every test passes on this version</span><span class="sr">not yet</span></li>
+</ul>`,
+  },
+  {
+    id: "route",
+    title: "Route",
+    file: "route.css",
+    html: `<ol class="route">
+  <li class="good"><a href="#route"><span class="node"></span><span class="step-n">Stop 01</span><h3>Model</h3><p>qwen2.5:3b on Ollama</p></a></li>
+  <li class="good"><a href="#route" aria-current="step"><span class="node"></span><span class="step-n">Stop 02</span><h3>Train</h3><p>12 examples</p></a></li>
+  <li class="bad"><a href="#route"><span class="node"></span><span class="step-n">Stop 03</span><h3>Test</h3><p>2 of 4 pass</p></a></li>
+  <li><a href="#route"><span class="node"></span><span class="step-n">Stop 04</span><h3>Send</h3><p>Tests must pass first</p></a></li>
+</ol>`,
+  },
+  {
+    id: "cells",
+    title: "Cells",
+    file: "cells.css",
+    html: `<dl class="cells">
+  <div><dt>Base model</dt><dd>qwen2.5:3b</dd></div>
+  <div><dt>Runtime</dt><dd>Ollama</dd></div>
+  <div><dt>Temperature</dt><dd>0</dd></div>
+</dl>`,
+  },
+  {
+    id: "breadcrumb",
+    title: "Breadcrumb",
+    file: "breadcrumb.css",
+    html: `<nav aria-label="Breadcrumb"><ol class="breadcrumb">
+  <li><a href="#breadcrumb">Techroka</a></li>
+  <li><a href="#breadcrumb">QSafe</a></li>
+  <li aria-current="page">Findings</li>
+</ol></nav>`,
+  },
+  {
+    id: "pagination",
+    title: "Pagination",
+    file: "pagination.css",
+    html: `<nav aria-label="Pages"><ul class="pagination">
+  <li><a href="#pagination" aria-label="Previous page">Prev</a></li>
+  <li><a href="#pagination">1</a></li>
+  <li><a href="#pagination" aria-current="page">2</a></li>
+  <li><a href="#pagination">3</a></li>
+  <li><a aria-disabled="true">Next</a></li>
+</ul></nav>`,
+  },
+  {
+    id: "feedback",
+    title: "Feedback",
+    file: "feedback.css",
+    script: "toast.js",
+    html: `<p class="warn">Held-out loss climbed, so it started memorising. Add examples.</p>
+<p class="empty">No tests yet. Tests are the gate before sending.</p>
+<div class="bar"><i style="width:62%"></i></div>
+<div class="chips">
+  <button class="button ghost" type="button" data-demo-toast="">Show a toast</button>
+  <button class="button ghost" type="button" data-demo-toast="good">Good</button>
+  <button class="button ghost" type="button" data-demo-toast="bad">Bad</button>
+</div>`,
+    code: `<p class="warn">Held-out loss climbed. Add examples.</p>\n<p class="empty">No tests yet.</p>\n<div class="bar"><i style="width:62%"></i></div>\n\ntoast("Copied");\ntoast("Packed commit-subject", { tone: "good" });\ntoast("Ollama is not answering.", { tone: "bad" });`,
+  },
+  {
+    id: "skeleton",
+    title: "Skeleton",
+    file: "skeleton.css",
+    html: `<div aria-busy="true">
+  <span class="skeleton" style="width:40%"></span>
+  <span class="skeleton" style="width:85%"></span>
+  <span class="skeleton" style="width:70%"></span>
+</div>`,
+  },
+  {
+    id: "tooltip",
+    title: "Tooltip",
+    file: "tooltip.css",
+    script: "tooltip.js",
+    html: `<div class="chips">
+  <button class="tool" type="button" aria-label="Copy" data-tip="Copy">${copy}</button>
+  <button class="tool" type="button" aria-label="Remove step" data-tip="Remove step">${cross}</button>
+  <span class="note">Hover or tab to a button.</span>
+</div>`,
+  },
+  {
+    id: "menu",
+    title: "Menu",
+    file: "menu.css",
+    script: "menu.js",
+    html: `<button class="tool" type="button" aria-label="More actions" data-tip="More actions" popovertarget="demo-menu">${dots}</button>
+<ul class="menu" id="demo-menu" popover role="menu">
+  <li role="none"><button type="button" role="menuitem">Duplicate</button></li>
+  <li role="none"><button type="button" role="menuitem">Rename</button></li>
+  <li role="separator"></li>
+  <li role="none"><button class="danger" type="button" role="menuitem">Delete</button></li>
+</ul>`,
+  },
+  {
+    id: "dialog",
+    title: "Dialog",
+    file: "dialog.css",
+    script: "dialog.js",
+    html: `<div class="chips">
+  <button class="button ghost danger" type="button" data-demo-dialog>Delete Commit subject</button>
+  <span class="note" data-demo-answer></span>
+</div>`,
+    code: `const yes = await confirmDialog({\n  title: "Delete Commit subject?",\n  body: "Its examples and tests go with it.",\n  confirm: "Delete",\n  danger: true,\n});`,
+  },
+  {
+    id: "chart",
+    title: "Line chart",
+    file: "chart.css",
+    script: "chart.js",
+    html: `<div class="figure" data-demo-chart></div>`,
+    code: `el.innerHTML = lineChart({ label: "Loss", note: "iteration 120 of 200", span: 200, series: [\n  { name: "training loss", points: [[0, 3.1], [40, 1.2], [120, 0.3]] },\n  { name: "held-out loss", points: [[0, 3.7], [40, 1.8], [120, 1.5]], tone: "accent", dots: true },\n] });`,
+  },
+  {
+    id: "iso",
+    title: "Isometric figure",
+    file: "iso.css",
+    script: "iso.js",
+    html: `<div class="figure" data-demo-iso></div>`,
+    code: `el.innerHTML = isoFigure({ label: "Two specialists and a new one", pieces: [\n  { pick: "a", title: "Commit subject", sub: "packed", boxes: [block(0, 0, 1, 1, 1.2, "hot")] },\n  { pick: "b", title: "Change summary", sub: "tested", boxes: [block(2, -2, 1, 1, 1.2)] },\n  { title: "New", sub: "specialist", boxes: [block(4, -4, 1, 1, 0.7, "ghost")] },\n] });`,
+  },
+  {
+    id: "theme",
+    title: "Theme toggle",
+    file: "theme.css",
+    script: "theme.js",
+    html: `<p class="note">The toggle at the top right of this page is the component. It flips <code>data-theme</code> on the root and remembers the choice.</p>`,
+    code: `<button class="icon-btn theme-toggle" type="button">\n  <svg class="ic moon">…</svg>\n  <svg class="ic sun">…</svg>\n</button>\n\nbindTheme(document.querySelector(".theme-toggle"));`,
+  },
+  {
+    id: "shell",
+    title: "App shell",
+    file: "shell.css",
+    html: `<div class="shell">
+  <div class="shell-main">
+    <header class="shell-bar dense"><span class="brand">Koloni</span><nav class="tabs" aria-label="Demo rooms"><a href="#shell" aria-current="page">Lebah</a><a href="#shell">Model</a></nav></header>
+    <p class="note" style="padding-inline:var(--pad)">The working area. It scrolls on its own.</p>
+  </div>
+  <aside class="shell-side dense">
+    <header class="side-head"><p class="kicker">Koloni</p><h1>Lebah</h1></header>
+    <p class="note">The sidebar runs the full height and scrolls on its own. Its title stays pinned.</p>
+  </aside>
+</div>`,
+  },
+];
+---
+
+<Base title="Techroka components" description="The shared interface components for Techroka projects, with the markup for each." listed={false}>
+  <div class="frame">
+    <header class="top pad">
+      <a class="brand-link" href={home} aria-label="Techroka home"><Logo /></a>
+      <span class="fig">Components</span>
+      <ThemeToggle />
+    </header>
+
+    <main id="main" class="row pad">
+      <div class="intro">
+        <h1>Components</h1>
+        <p>
+          The parts every Techroka interface is built from. They live in <code>website/components</code> as plain CSS and a few small scripts, so any project
+          can use them without a framework. Each file opens with a comment that says when to use it and how. The same guide is shown here, with the markup to
+          copy.
+        </p>
+        <nav aria-label="Components">
+          {examples.map((e) => <a href={`#${e.id}`}>{e.title}</a>)}
+        </nav>
+      </div>
+
+      {
+        examples.map((e, i) => (
+          <section id={e.id} class="ex" aria-labelledby={`${e.id}-title`}>
+            <header>
+              <span class="ch-n">{String(i + 1).padStart(2, "0")}</span>
+              <h2 id={`${e.id}-title`}>{e.title}</h2>
+              <span class="mono">{[e.file, e.script].filter(Boolean).join(", ")}</span>
+            </header>
+            <p class="note">{guideOf(e.file)}</p>
+            <div class="demo dense" set:html={e.html} />
+            <pre>{e.code ?? e.html.replace(/<svg class="ic".*?<\/svg>/g, '<svg class="ic">…</svg>')}</pre>
+          </section>
+        ))
+      }
+    </main>
+  </div>
+</Base>
+
+<script>
+  import { dressSelects } from "../../components/select.js";
+  import { confirmDialog } from "../../components/dialog.js";
+  import { toast } from "../../components/toast.js";
+  import { lineChart } from "../../components/chart.js";
+  import { isoFigure, block } from "../../components/iso.js";
+  import "../../components/menu.js";
+  import "../../components/tooltip.js";
+  import "../../components/slider.js";
+  import "../../components/file.js";
+  import "../../components/table.js";
+
+  dressSelects(document.body);
+
+  const chart = document.querySelector("[data-demo-chart]");
+  if (chart) {
+    chart.innerHTML = lineChart({
+      label: "Loss",
+      note: "iteration 120 of 200",
+      span: 200,
+      series: [
+        { name: "training loss", points: [[0, 3.1], [20, 2.0], [40, 1.2], [60, 0.9], [80, 0.6], [100, 0.4], [120, 0.3]] },
+        { name: "held-out loss", points: [[0, 3.7], [40, 1.8], [80, 1.4], [120, 1.5]], tone: "accent", dots: true },
+      ],
+    });
+  }
+
+  const iso = document.querySelector("[data-demo-iso]");
+  if (iso) {
+    iso.innerHTML = isoFigure({
+      label: "Two specialists and a new one",
+      pieces: [
+        { pick: "a", title: "Commit subject", sub: "packed", boxes: [block(0, 0, 1, 1, 1.2, "hot")] },
+        { pick: "b", title: "Change summary", sub: "tested", boxes: [block(2, -2, 1, 1, 1.2)] },
+        { title: "New", sub: "specialist", boxes: [block(4, -4, 1, 1, 0.7, "ghost")] },
+      ],
+    });
+  }
+
+  document.addEventListener("click", async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const toaster = event.target.closest<HTMLElement>("[data-demo-toast]");
+    if (toaster) {
+      const tone = toaster.dataset.demoToast ?? "";
+      toast({ good: "Packed commit-subject", bad: "Ollama is not answering." }[tone] ?? "Copied", { tone });
+    }
+    if (event.target.closest("[data-demo-dialog]")) {
+      const yes = await confirmDialog({ title: "Delete Commit subject?", body: "Its examples and tests go with it.", confirm: "Delete", danger: true });
+      const answer = document.querySelector("[data-demo-answer]");
+      if (answer) answer.textContent = yes ? "You chose Delete." : "You backed out.";
+    }
+  });
+</script>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 4rem;
+  }
+
+  .brand-link {
+    display: flex;
+    text-decoration: none;
+  }
+
+  .top .fig {
+    margin-right: auto;
+  }
+
+  main {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .intro {
+    max-width: 44rem;
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+  }
+
+  .intro p {
+    margin-top: 1.25rem;
+    color: var(--ink-2);
+  }
+
+  .intro nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-top: 1.5rem;
+    font-size: var(--step--1);
+  }
+
+  .intro nav a {
+    color: var(--ink-2);
+  }
+
+  .ex {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    max-width: 44rem;
+    margin-top: 3.5rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .ex > header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ex h2 {
+    margin-right: auto;
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .demo {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .demo > :global(* + *) {
+    margin-top: 0.7rem;
+  }
+
+  .demo > :global(.field) {
+    margin-top: 0;
+  }
+
+  .demo :global(.swatches) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .demo :global(.swatches i) {
+    display: block;
+    height: 2.5rem;
+    margin-bottom: 0.3rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+  }
+
+  .demo :global(.figure) {
+    height: 12rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .demo :global(.shell) {
+    height: 15rem;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    --side: 15rem;
+    --pad: 1rem;
+  }
+
+  .demo :global(.shell h1) {
+    font-size: var(--step-1);
+  }
+
+  .ex pre {
+    max-height: 16rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

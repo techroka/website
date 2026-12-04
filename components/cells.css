@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Cells
+ * Guide: A few facts side by side: mono label, plain value. For many rows of the same shape use a table.
+ * Usage:
+ *   <dl class="cells"><div><dt>Base model</dt><dd>qwen2.5:3b</dd></div><div><dt>Runtime</dt><dd>Ollama</dd></div></dl>
+ */
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0 1.25rem;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.cells div {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cells dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cells dd {
+  margin: 0.15rem 0 0;
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}

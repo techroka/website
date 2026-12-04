@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Breadcrumb
+ * Guide: Shows where a page sits when pages nest more than one level. The last item is the current page and is not a link.
+ * Usage:
+ *   <nav aria-label="Breadcrumb"><ol class="breadcrumb">
+ *     <li><a href="/">Techroka</a></li><li><a href="/qsafe">QSafe</a></li><li aria-current="page">Findings</li>
+ *   </ol></nav>
+ */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--line-strong);
+}
+
+.breadcrumb a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current] {
+  color: var(--ink);
+}

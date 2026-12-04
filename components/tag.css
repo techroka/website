@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Tag
+ * Guide: A label a person added, such as a filter or a category. A status the system reports is a pill, not a tag. The remove button needs its own aria-label.
+ * Usage:
+ *   <span class="tag">post-quantum</span>
+ *   <span class="tag">tls<button type="button" aria-label="Remove tls"><svg class="ic">...</svg></button></span>
+ */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: var(--step--2);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tag button {
+  display: grid;
+  place-items: center;
+  margin-right: -0.2rem;
+  padding: 0.1rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+}
+
+.tag button:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}

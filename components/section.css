@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Section header
+ * Guide: Starts a numbered section, like the chapters on the home page. Count and actions sit on the right. .chips and .rowend lay small groups of buttons.
+ * Usage:
+ *   <header class="sec"><span class="ch-n">02</span><h2>Examples</h2><span class="sec-count">12</span>
+ *     <div class="sec-actions"><button class="button ghost small" type="button">Add</button></div>
+ *   </header>
+ */
+
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2rem;
+  margin: 2rem 0 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.sec h2 {
+  font-size: var(--step-0);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.sec-count,
+.row-n {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--muted);
+}
+
+.sec-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.chips,
+.rowend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rowend {
+  justify-content: flex-end;
+}

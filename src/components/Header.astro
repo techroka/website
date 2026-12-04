@@ -4,6 +4,7 @@
 
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 import { org } from "../data/site";
 ---
 
@@ -15,35 +16,10 @@ import { org } from "../data/site";
     <a href="#contribute">Contribute</a>
   </nav>
   <div class="tools">
-    <button class="icon-btn" type="button" aria-label="Switch to dark theme" data-theme-toggle>
-      <Icon name="moon" class="moon" />
-      <Icon name="sun" class="sun" />
-    </button>
+    <ThemeToggle />
     <a class="button" href={org}><Icon name="github" />GitHub</a>
   </div>
 </header>
-
-<script>
-  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-  const root = document.documentElement;
-
-  const sync = () => {
-    const dark = root.dataset.theme === "dark";
-    button?.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  };
-
-  button?.addEventListener("click", () => {
-    const dark = root.dataset.theme !== "dark";
-    if (dark) root.dataset.theme = "dark";
-    else delete root.dataset.theme;
-    try {
-      localStorage.setItem("theme", dark ? "dark" : "light");
-    } catch {}
-    sync();
-  });
-
-  sync();
-</script>
 
 <style>
   .site-header {
@@ -81,36 +57,6 @@ import { org } from "../data/site";
     align-items: center;
     gap: 0.5rem;
     margin-left: auto;
-  }
-
-  .icon-btn {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-  }
-
-  .icon-btn:hover {
-    color: var(--ink);
-    border-color: var(--line);
-  }
-
-  .icon-btn :global(svg) {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-
-  .icon-btn :global(.sun),
-  :global([data-theme="dark"]) .icon-btn :global(.moon) {
-    display: none;
-  }
-
-  :global([data-theme="dark"]) .icon-btn :global(.sun) {
-    display: block;
   }
 
   @media (max-width: 44rem) {
