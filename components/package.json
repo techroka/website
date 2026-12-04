@@ -1,6 +1,6 @@
 {
   "name": "@techroka/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared interface components for Techroka projects: design tokens, plain CSS components and small scripts.",
   "type": "module",
   "license": "Apache-2.0",
@@ -12,9 +12,21 @@
     "directory": "components"
   },
   "bugs": "https://github.com/techroka/website/issues",
-  "keywords": ["techroka", "design-system", "css", "components", "tokens"],
+  "keywords": [
+    "techroka",
+    "design-system",
+    "css",
+    "components",
+    "tokens"
+  ],
   "style": "./index.css",
-  "files": ["*.css", "*.js", "README.md", "CHANGELOG.md", "LICENSE"],
+  "files": [
+    "*.css",
+    "*.js",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./index.css",
     "./index.css": "./index.css",
@@ -22,7 +34,9 @@
     "./*.js": "./*.js",
     "./package.json": "./package.json"
   },
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "publishConfig": {
     "access": "public",
     "provenance": true

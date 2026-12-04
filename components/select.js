@@ -3,7 +3,7 @@
 
 /*
  * Select
- * Guide: Turns every plain select under a root into the Techroka dropdown. The real select stays in the page, hidden, so forms, values and change events work as usual. Call it again after you re-render; a select that is already dressed is only refreshed. Add data-search to a select to get a filter box for long lists.
+ * Guide: Turns every plain select under a root into the Techroka dropdown. The real select stays in the page, hidden, so forms, values and change events work as usual. Call it again after you re-render; a select that is already dressed is only refreshed. Add data-search to a select to get a filter box for long lists. An optgroup becomes a heading over its options.
  * Usage:
  *   import { dressSelects } from "./select.js";
  *   dressSelects(document.body);
@@ -56,6 +56,15 @@ function dress(select) {
   const narrow = () => {
     const wanted = filter.value.trim().toLowerCase();
     for (const item of list.querySelectorAll('[role="option"]')) item.hidden = !item.textContent.toLowerCase().includes(wanted);
+    for (const head of list.querySelectorAll(".pick-group")) {
+      let next = head.nextElementSibling;
+      let shown = false;
+      while (next && !next.classList.contains("pick-group")) {
+        if (!next.hidden) shown = true;
+        next = next.nextElementSibling;
+      }
+      head.hidden = !shown;
+    }
   };
 
   const sync = () => {
@@ -67,7 +76,16 @@ function dress(select) {
     button.disabled = select.disabled;
     button.setAttribute("aria-label", name ? `${name}: ${current}` : current);
     list.setAttribute("aria-label", name);
-    const items = [...select.options].map((option) => {
+    const items = [];
+    for (const option of select.options) {
+      const group = option.parentElement instanceof HTMLOptGroupElement ? option.parentElement : null;
+      if (group && group.firstElementChild === option) {
+        const head = document.createElement("li");
+        head.className = "pick-group";
+        head.setAttribute("role", "presentation");
+        head.textContent = group.label;
+        items.push(head);
+      }
       const item = document.createElement("li");
       item.setAttribute("role", "option");
       item.setAttribute("aria-selected", String(option.selected));
@@ -76,8 +94,8 @@ function dress(select) {
       const label = document.createElement("span");
       label.textContent = option.textContent;
       item.append(glyph(CHECK), label);
-      return item;
-    });
+      items.push(item);
+    }
     if (!filter) return list.replaceChildren(...items);
     const box = document.createElement("li");
     box.className = "pick-search";
