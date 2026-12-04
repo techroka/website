@@ -9,6 +9,8 @@ export const file = (repo: string, path: string) => `${org}/${repo}/blob/main/${
 export const links = {
   qsafe: `${org}/qsafe`,
   teras: `${org}/teras`,
+  koloni: `${org}/koloni`,
+  aturan: `${org}/aturan`,
   issues: `${org}/qsafe/issues`,
 };
 
@@ -47,6 +49,24 @@ const terraces: Box[] = [0, 1, 2, 3, 4].map((i) => ({
   tone: i === 4 ? "hot" : undefined,
 }));
 
+const colony: Box[] = [
+  [0, 0], [1, 0], [2, 0],
+  [0.5, 1], [1.5, 1], [2.5, 1],
+  [0, 2], [1, 2], [2, 2],
+].map(([c, r], i) => ({
+  x: c * 1.15,
+  y: r,
+  w: 0.9,
+  d: 0.8,
+  h: 0.55 + ((i * 3) % 5) * 0.14,
+  tone: i === 4 ? "hot" : undefined,
+}));
+
+const checklist: Box[] = [0, 1, 2, 3, 4].flatMap((i): Box[] => [
+  { x: 0, y: i * 0.8, w: 0.5, d: 0.5, h: i === 2 ? 1 : 0.5, tone: i === 2 ? "hot" : undefined },
+  { x: 0.8, y: i * 0.8, w: 2.6, d: 0.5, h: 0.3 },
+]);
+
 const plot: Box[] = [
   { x: 0, y: 0, w: 3.2, d: 3.2, h: 2.2, tone: "ghost" },
   { x: 0, y: 2.2, w: 1, d: 1, h: 1 },
@@ -72,6 +92,26 @@ export const projects = [
     tile: "accent",
     art: terraces,
     alt: "Stacked terraces rising to a single block.",
+  },
+  {
+    name: "Koloni",
+    status: "In development",
+    summary: "A colony of local lebah: small AI specialists that each do one job on an open-weight model, on your own machine. Teach one, test it, then share it.",
+    note: "Runs entirely offline. The studio listens on 127.0.0.1 only.",
+    link: { href: links.koloni, label: "Meet the colony" },
+    tile: "ink",
+    art: colony,
+    alt: "A staggered cluster of small cells, one of them highlighted.",
+  },
+  {
+    name: "Aturan",
+    status: "In development",
+    summary: "A set procedure a lebah can follow. Runs a checklist of commands, records what deviated and writes redacted evidence. A local model may explain a failure, never decide it.",
+    note: null,
+    link: { href: links.aturan, label: "Read the guide" },
+    tile: "ink",
+    art: checklist,
+    alt: "A checklist of rows, one check raised above the others.",
   },
   {
     name: "Your project",
