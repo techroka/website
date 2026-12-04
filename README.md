@@ -29,6 +29,12 @@ repository variables (Settings → Secrets and variables → Actions → Variabl
 For a custom domain, add it under **Pages → Custom domain**, point DNS at
 GitHub Pages, then set the two variables above. Local builds default to `/`.
 
+## Components
+
+Shared interface parts for every Techroka project live in
+[`components/`](components/README.md): tokens, one stylesheet per component and the
+rules for using them. The gallery is at `/components` (not listed in the sitemap).
+
 ## Brand
 
 Logo files and colours live in [`brand/`](brand/README.md).

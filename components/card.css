@@ -1,0 +1,95 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Card and panel
+ * Guide: A card is one thing you can pick; the picked card takes the soft teal (data-on="true"). A panel is a card that only holds facts. .mini lays facts two across.
+ * Usage:
+ *   <div class="card" data-on="true"><button class="cardmain" type="button" aria-pressed="true">
+ *     <span class="card-top"><strong>Commit subject</strong><span class="pill good">packed</span></span>
+ *     <span class="card-job">What it does.</span>
+ *   </button></div>
+ *   <div class="panel"><dl class="mini"><div><dt>Rows</dt><dd>10</dd></div></dl></div>
+ */
+
+.card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.panel {
+  padding: 0.85rem 0.95rem;
+}
+
+.card {
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.card[data-on="true"] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.cardmain {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-top strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.card-job {
+  color: var(--muted);
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+}
+
+.card .rowend {
+  padding: 0.55rem 0.95rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0.8rem 0;
+}
+
+.mini dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mini dd {
+  margin: 0.1rem 0 0;
+}

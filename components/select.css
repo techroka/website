@@ -1,0 +1,137 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Select
+ * Guide: Write a plain select and call dressSelects(root) from select.js after the markup exists. The native menu cannot be styled, so the script draws this one and keeps the real select in sync. Add data-search for a long list.
+ * Usage:
+ *   <label class="field"><span>Check</span><select><option>contains</option><option>regex</option></select></label>
+ *   <select data-search aria-label="Model">...</select>
+ */
+
+.pick {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.pick > select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pick-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--control);
+  padding: 0.35rem 0.55rem 0.35rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.pick-btn:hover:not(:disabled),
+.pick-btn[aria-expanded="true"] {
+  border-color: var(--ink);
+}
+
+.pick-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pick-btn > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pick-btn > .ic {
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.pick-btn[aria-expanded="true"] > .ic {
+  transform: rotate(180deg);
+}
+
+.pick-list {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px;
+  max-width: min(30rem, calc(100vw - 16px));
+  overflow-y: auto;
+  list-style: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -22px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.pick-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem 0.4rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pick-list li:hover,
+.pick-list li:focus-visible {
+  outline: 0;
+  background: var(--bg-subtle);
+}
+
+.pick-list li > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pick-list li > .ic {
+  color: var(--accent);
+  visibility: hidden;
+}
+
+.pick-list li[aria-selected="true"] {
+  font-weight: 500;
+}
+
+.pick-list li[aria-selected="true"] > .ic {
+  visibility: visible;
+}
+
+.pick-search {
+  padding: 2px 2px 6px;
+}
+
+.pick-list .pick-search:hover {
+  background: none;
+  cursor: default;
+}
+
+.pick-search input {
+  min-height: 2rem;
+}
+
+.pick-list li[hidden] {
+  display: none;
+}

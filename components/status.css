@@ -1,0 +1,85 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Status
+ * Guide: A pill names a state in words. A dot repeats it where space is tight and never stands alone. Tones are good, bad and busy; no tone means neutral.
+ * Usage:
+ *   <span class="pill good">tested</span> <span class="pill bad">fail</span> <span class="pill">draft</span>
+ *   <span class="led busy" aria-hidden="true"></span>
+ *   <span class="dots" aria-hidden="true"><i class="good"></i><i class="bad"></i><i></i></span>
+ */
+
+.pill {
+  display: inline-block;
+  flex: none;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pill.good {
+  color: var(--accent);
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+
+.pill.bad {
+  color: var(--bad);
+  border-color: transparent;
+  background: var(--bad-soft);
+}
+
+.led {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.led.good {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.led.bad {
+  border-color: var(--bad);
+  background: var(--bad);
+}
+
+.led.busy {
+  border-color: var(--ink);
+  background: var(--ink);
+  animation: breathe 1.1s ease-in-out infinite;
+}
+
+.dots {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.dots .good {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.dots .bad {
+  border-color: var(--bad);
+  background: var(--bad);
+}

@@ -1,0 +1,123 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * File input
+ * Guide: A plain file input already matches the other fields. Wrap it in .file for a drop zone that names the chosen file and takes a drag; import file.js once for the name and the drag. Say what the file is in the hint.
+ * Usage:
+ *   <input type="file" accept=".tgz">
+ *   import "./file.js";
+ *   <label class="file"><input type="file" accept=".tgz"><svg class="ic">...</svg>
+ *     <span class="file-text"><b>Choose a file</b> or drop it here<small>.koloni-workflow.tgz</small></span>
+ *     <span class="file-name">No file chosen</span></label>
+ */
+
+input[type="file"] {
+  padding: 0.3rem 0.4rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 0.65rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--radius-control) - 2px);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+input[type="file"]:hover::file-selector-button {
+  border-color: var(--ink);
+}
+
+.file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--control);
+  padding: 0.55rem 0.85rem;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.file > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.file:hover {
+  border-color: var(--ink);
+}
+
+.file:has(> input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.file[data-drag="true"] {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.file > .ic {
+  color: var(--muted);
+}
+
+.file-text {
+  display: block;
+  min-width: 0;
+  color: var(--ink-2);
+}
+
+.file-text b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.file-text small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--muted);
+}
+
+.file-name {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.file[data-chosen="true"] {
+  border-style: solid;
+}
+
+.file[data-chosen="true"] .file-name {
+  color: var(--accent);
+}
+
+.file:has(> input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,95 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Field
+ * Guide: Label above, hint below. Text areas grow with their content. Put .code on values that must be typed exactly. .fields lays three in a row, .fields.two lays two.
+ * Usage:
+ *   <label class="field"><span>Name</span><input placeholder="Invoice fields"><small>Shown in lists.</small></label>
+ *   <div class="fields two"><label class="field">...</label><label class="field">...</label></div>
+ */
+
+.field {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.field > span:first-child {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+.field small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--step--2);
+  color: var(--muted);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 0.6rem;
+}
+
+.fields.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.inline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: var(--control);
+  padding: 0.4rem 0.65rem;
+  line-height: 1.35;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  transition: border-color 0.15s;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--muted);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 75%, transparent);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+  max-height: 46vh;
+  line-height: 1.45;
+  field-sizing: content;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+}

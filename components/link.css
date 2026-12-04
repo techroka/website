@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Link
+ * Guide: An inline link inside a sentence, or an arrow link that leads somewhere on its own line.
+ * Usage:
+ *   <a class="inline-link" href="/docs">the docs</a>
+ *   <a class="arrow-link" href="/docs">Read more <svg>...</svg></a>
+ */
+
+.inline-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.inline-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.arrow-link svg {
+  width: 0.8em;
+  height: 0.8em;
+  transition: transform 0.15s;
+}
+
+.arrow-link:hover svg {
+  transform: translateX(2px);
+}

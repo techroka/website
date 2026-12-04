@@ -1,0 +1,25 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Tooltip
+ * Guide: Names an icon-only control on hover or keyboard focus. Put the same words in aria-label; the tip is for sighted users. Import tooltip.js once and it handles every data-tip on the page.
+ * Usage:
+ *   <button class="tool" type="button" aria-label="Copy" data-tip="Copy"><svg class="ic">...</svg></button>
+ */
+
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  max-width: 16rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: var(--step--2);
+  line-height: 1.4;
+  pointer-events: none;
+}

@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Code
+ * Guide: A command gets a label bar and a copy tool. Plain output uses .out, which wraps long lines.
+ * Usage:
+ *   <figure class="code-card"><figcaption><span>Terminal</span><button class="tool" type="button" aria-label="Copy">...</button></figcaption>
+ *   <pre>koloni lebah run commit-subject "your input"</pre></figure>
+ *   <div class="out">Model output goes here.</div>
+ */
+
+pre,
+.out {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  overflow-x: auto;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  line-height: 1.5;
+}
+
+.out {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-card {
+  margin: 0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.code-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.1rem;
+  padding: 0.1rem 0.3rem 0.1rem 0.8rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--muted);
+}
+
+.code-card pre,
+.code-card .out {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}

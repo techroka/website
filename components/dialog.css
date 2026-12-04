@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Dialog
+ * Guide: Stops the page for one decision that cannot be undone, such as deleting. Say what will happen and name the button after the action. For anything else, stay in the page. Call confirmDialog() from dialog.js, or write the markup yourself.
+ * Usage:
+ *   if (await confirmDialog({ title: "Delete Commit subject?", body: "Its examples and tests go with it.", confirm: "Delete", danger: true })) remove();
+ *   <dialog class="dialog dense"><form method="dialog">
+ *     <div class="dialog-body"><h2>Delete Commit subject?</h2><p>Its examples and tests go with it.</p></div>
+ *     <div class="dialog-foot"><button class="button ghost" value="no">Cancel</button><button class="button danger" value="yes">Delete</button></div>
+ *   </form></dialog>
+ */
+
+.dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.dialog::backdrop {
+  background: var(--veil);
+}
+
+.dialog-body {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+.dialog-body h2 {
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.dialog-body p {
+  color: var(--ink-2);
+}
+
+.dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line);
+}

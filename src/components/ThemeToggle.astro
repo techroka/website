@@ -1,0 +1,18 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 The Techroka Authors
+
+import Icon from "./Icon.astro";
+---
+
+<button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+  <Icon name="moon" class="ic moon" />
+  <Icon name="sun" class="ic sun" />
+</button>
+
+<script>
+  import { bindTheme } from "../../components/theme.js";
+
+  const button = document.querySelector("[data-theme-toggle]");
+  if (button) bindTheme(button);
+</script>

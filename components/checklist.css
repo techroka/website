@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Checklist
+ * Guide: Conditions that must hold before an action. Each line says its state in words for screen readers.
+ * Usage:
+ *   <ul class="gate">
+ *     <li class="ok"><span class="tick"><svg class="ic">...</svg></span><span>A base model is chosen</span><span class="sr">done</span></li>
+ *     <li class="no"><span class="tick"><svg class="ic">...</svg></span><span>Every test passes</span><span class="sr">not yet</span></li>
+ *   </ul>
+ */
+
+.gate {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gate li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gate .no {
+  color: var(--muted);
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+.ok .tick {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.no .tick {
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+}

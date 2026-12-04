@@ -1,0 +1,76 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Tokens
+ * Guide: Every colour, size and radius comes from here. Light is the default; dark is data-theme="dark" on the root element. Put .dense on an app shell or sidebar for compact controls and smaller text.
+ * Usage:
+ *   color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-card);
+ *   <aside class="dense">...</aside>
+ */
+
+:root {
+  --bg: #fbfbfa;
+  --bg-subtle: #f3f3f1;
+  --surface: #ffffff;
+  --ink: #16181b;
+  --ink-2: #3d4148;
+  --muted: #6b7079;
+  --line: #e6e6e3;
+  --line-strong: #d0d0cc;
+  --accent: #0b6e69;
+  --accent-soft: #e4f2f0;
+  --bad: #a3271f;
+  --bad-soft: #fbeceb;
+  --warn: #7a5200;
+  --warn-soft: #fbf3df;
+  --veil: rgb(22 24 27 / 0.4);
+  --tile-ink: #16181b;
+  --tile-accent: #0b6e69;
+
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 2.6rem);
+
+  --frame: 76rem;
+  --pad: clamp(1.25rem, 3.5vw, 2.5rem);
+
+  --radius-control: 7px;
+  --radius-card: 12px;
+  --control: 2.5rem;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1012;
+  --bg-subtle: #14171a;
+  --surface: #171a1e;
+  --ink: #ececea;
+  --ink-2: #c4c7cc;
+  --muted: #8f949c;
+  --line: #23272c;
+  --line-strong: #353a41;
+  --accent: #4fbfb5;
+  --accent-soft: #14302e;
+  --bad: #f08a80;
+  --bad-soft: #36191a;
+  --warn: #e3b866;
+  --warn-soft: #2e2613;
+  --veil: rgb(0 0 0 / 0.6);
+  --tile-ink: #1c2025;
+  --tile-accent: #0c5c57;
+
+  color-scheme: dark;
+}
+
+.dense {
+  --control: 2.25rem;
+  font-size: var(--step--1);
+}

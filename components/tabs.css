@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Tabs
+ * Guide: Switches between views of the same thing. Links that change the page carry aria-current="page"; buttons that swap a panel carry role="tab" and aria-selected.
+ * Usage:
+ *   <nav class="tabs" aria-label="Rooms"><a href="#crew" aria-current="page">Crew</a><a href="#model">Model</a></nav>
+ *   <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Overview</button></div>
+ */
+
+.tabs {
+  display: flex;
+  gap: 1.35rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tabs > * {
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.tabs > :hover {
+  color: var(--ink);
+}
+
+.tabs > [aria-current="page"],
+.tabs > [aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+}

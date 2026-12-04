@@ -1,0 +1,60 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Menu
+ * Guide: A short list of actions behind one button, for actions that would crowd a row. Built on the popover attribute; menu.js places it and adds arrow keys once it is imported.
+ * Usage:
+ *   <button class="tool" type="button" aria-label="More actions" popovertarget="row-menu"><svg class="ic">...</svg></button>
+ *   <ul class="menu" id="row-menu" popover role="menu">
+ *     <li role="none"><button type="button" role="menuitem">Duplicate</button></li>
+ *     <li role="separator"></li>
+ *     <li role="none"><button class="danger" type="button" role="menuitem">Delete</button></li>
+ *   </ul>
+ */
+
+.menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px;
+  min-width: 11rem;
+  list-style: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -22px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.menu [role="menuitem"]:hover,
+.menu [role="menuitem"]:focus-visible {
+  outline: 0;
+  background: var(--bg-subtle);
+}
+
+.menu .danger {
+  color: var(--bad);
+}
+
+.menu [role="separator"] {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--line);
+}

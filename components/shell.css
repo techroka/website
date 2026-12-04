@@ -1,0 +1,115 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * App shell
+ * Guide: The frame for a tool: a bar and working area on the left, a full-height sidebar on the right that scrolls by itself. .side-head pins the sidebar title. On a narrow screen the sidebar drops below. Set --side to change the sidebar width.
+ * Usage:
+ *   <div class="shell">
+ *     <div class="shell-main"><header class="shell-bar dense"><a class="brand" href="/">...</a><nav class="tabs">...</nav></header>...</div>
+ *     <aside class="shell-side dense"><header class="side-head"><p class="kicker">Koloni</p><h1>Lebah</h1></header>...</aside>
+ *   </div>
+ */
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side, clamp(24rem, 36vw, 34rem));
+  height: 100vh;
+}
+
+.shell-main {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.shell-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  min-width: 0;
+  height: 4rem;
+  padding-inline: var(--pad);
+}
+
+.shell-side {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--pad) 2.5rem;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+}
+
+.side-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--pad)) 1.1rem;
+  padding: 1.25rem var(--pad) 0.9rem;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.side-head .kicker {
+  margin-bottom: 0.35rem;
+}
+
+.side-head h1 {
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.brand .t { fill: color-mix(in srgb, var(--ink) 10%, var(--bg)); }
+.brand .s1 { fill: var(--ink); }
+.brand .s2 { fill: var(--ink-2); }
+.brand .a { fill: var(--accent); }
+.brand .a1 { fill: color-mix(in srgb, var(--accent) 78%, #000); }
+.brand .a2 { fill: color-mix(in srgb, var(--accent) 60%, #000); }
+
+@media (max-width: 62rem) {
+  .shell {
+    display: block;
+    height: auto;
+  }
+
+  .shell-main {
+    overflow: visible;
+  }
+
+  .shell-bar {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    height: auto;
+    padding-block: 0.75rem;
+  }
+
+  .shell-side {
+    overflow: visible;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .side-head {
+    position: static;
+  }
+}

@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 The Techroka Authors
+
+name: release @techroka/ui
+
+# Publishes components/ to npm when a tag like ui-v0.2.0 is pushed. Uses npm trusted
+# publishing (OIDC): no token is stored, and each version carries a provenance statement.
+on:
+  push:
+    tags: ["ui-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: components
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Use an npm that supports trusted publishing
+        run: npm install -g npm@11.21.3
+      - name: Tag must match package.json
+        run: |
+          want="ui-v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$want" ]; then
+            echo "tag $GITHUB_REF_NAME does not match package.json ($want)"; exit 1
+          fi
+      - name: Changelog must mention the version
+        run: grep -q "^## $(node -p "require('./package.json').version")\$" CHANGELOG.md
+      - run: npm pack --dry-run
+      - run: npm publish

@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 The Techroka Authors */
+
+/*
+ * Text labels
+ * Guide: Mono uppercase for labels and figure captions, .note for an explanation, .lead for an introduction, .ch-n for a section number.
+ * Usage:
+ *   <p class="kicker">Commit subject · version c14aad</p>
+ *   <span class="ch-n">02</span>
+ *   <p class="note">A note explains.</p>
+ */
+
+.kicker,
+.fig {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.lead {
+  color: var(--ink-2);
+}
+
+.lead strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ch-n {
+  display: inline-block;
+  flex: none;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  line-height: 1.4;
+  color: var(--accent);
+}

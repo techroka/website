@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Techroka Authors
 
+import { faces, projector } from "../../components/iso.js";
+
 export interface Box {
   x: number;
   y: number;
@@ -19,37 +21,14 @@ interface Props {
 
 const { boxes, label } = Astro.props;
 
-const S = 40;
-const C = Math.cos(Math.PI / 6);
-const project = (x: number, y: number, z: number): [number, number] => [(x - y) * C * S, ((x + y) * 0.5 - z) * S];
+const project = projector(40);
+const outline = (corners: number[][]) => corners.map((c) => project(c[0], c[1], c[2]).map((n: number) => n.toFixed(1)).join(",")).join(" ");
 
 const sorted = [...boxes].sort((a, b) => (a.z ?? 0) - (b.z ?? 0) || a.x + a.y - (b.x + b.y));
 
 const shapes = sorted.map((b) => {
-  const z = b.z ?? 0;
-  const { x, y, w, d, h } = b;
-  const face = (pts: [number, number, number][]) => pts.map((p) => project(...p).map((n) => n.toFixed(1)).join(",")).join(" ");
-  return {
-    tone: b.tone ?? "base",
-    top: face([
-      [x, y, z + h],
-      [x + w, y, z + h],
-      [x + w, y + d, z + h],
-      [x, y + d, z + h],
-    ]),
-    left: face([
-      [x, y + d, z],
-      [x + w, y + d, z],
-      [x + w, y + d, z + h],
-      [x, y + d, z + h],
-    ]),
-    right: face([
-      [x + w, y, z],
-      [x + w, y + d, z],
-      [x + w, y + d, z + h],
-      [x + w, y, z + h],
-    ]),
-  };
+  const side = faces(b);
+  return { tone: b.tone ?? "base", top: outline(side.top), left: outline(side.left), right: outline(side.right) };
 });
 
 const pts = boxes.flatMap((b) => {
