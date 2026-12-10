@@ -6,7 +6,7 @@
  * Guide: A command gets a label bar and a copy tool. Plain output uses .out, which wraps long lines.
  * Usage:
  *   <figure class="code-card"><figcaption><span>Terminal</span><button class="tool" type="button" aria-label="Copy">...</button></figcaption>
- *   <pre>koloni lebah run commit-subject "your input"</pre></figure>
+ *   <pre>koloni bee run commit-subject "your input"</pre></figure>
  *   <div class="out">Model output goes here.</div>
  */
 
