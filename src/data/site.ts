@@ -96,8 +96,8 @@ export const projects = [
   {
     name: "Koloni",
     status: "In development",
-    summary: "A colony of local lebah: small AI specialists that each do one job on an open-weight model, on your own machine. Teach one, test it, then share it.",
-    note: "Runs entirely offline. The studio listens on 127.0.0.1 only.",
+    summary: "A colony of local bees: small AI specialists that each do one job on an open-weight model, on your own machine. Teach one, test it, then share it.",
+    note: "Runs entirely offline. The hive listens on 127.0.0.1 only.",
     link: { href: links.koloni, label: "Meet the colony" },
     tile: "ink",
     art: colony,
@@ -106,7 +106,7 @@ export const projects = [
   {
     name: "Aturan",
     status: "In development",
-    summary: "A set procedure a lebah can follow. Runs a checklist of commands, records what deviated and writes redacted evidence. A local model may explain a failure, never decide it.",
+    summary: "A set procedure a bee can follow. Runs a checklist of commands, records what deviated and writes redacted evidence. A local model may explain a failure, never decide it.",
     note: null,
     link: { href: links.aturan, label: "Read the guide" },
     tile: "ink",
