@@ -8,6 +8,7 @@ export const file = (repo: string, path: string) => `${org}/${repo}/blob/main/${
 
 export const links = {
   qsafe: `${org}/qsafe`,
+  qsafeReleases: `${org}/qsafe/releases`,
   teras: `${org}/teras`,
   koloni: `${org}/koloni`,
   aturan: `${org}/aturan`,
@@ -76,6 +77,7 @@ export const projects = [
   {
     name: "QSafe",
     status: "v0.1.0",
+    statusHref: links.qsafeReleases,
     summary: "Post-quantum readiness for the systems you run. Inventories the cryptography on your hosts and flags what a quantum computer could break.",
     note: "Follows CyberSecurity Malaysia's PQC Migration Framework and MySEAL. Self-assessment aid only: not an official form, and not affiliated with or endorsed by any agency or regulator.",
     link: { href: links.qsafe, label: "Read the guide" },
@@ -86,6 +88,7 @@ export const projects = [
   {
     name: "Teras",
     status: "Planned",
+    statusHref: null,
     summary: "Baseline skills published in the open: a simpler, public-first companion to internal skill sets.",
     note: null,
     link: { href: links.teras, label: "Follow progress" },
@@ -96,6 +99,7 @@ export const projects = [
   {
     name: "Koloni",
     status: "In development",
+    statusHref: null,
     summary: "A colony of local bees: small AI specialists that each do one job on an open-weight model, on your own machine. Teach one, test it, then share it.",
     note: "Runs entirely offline. The hive listens on 127.0.0.1 only.",
     link: { href: links.koloni, label: "Meet the colony" },
@@ -106,6 +110,7 @@ export const projects = [
   {
     name: "Aturan",
     status: "In development",
+    statusHref: null,
     summary: "A set procedure a bee can follow. Runs a checklist of commands, records what deviated and writes redacted evidence. A local model may explain a failure, never decide it.",
     note: null,
     link: { href: links.aturan, label: "Read the guide" },
@@ -116,6 +121,7 @@ export const projects = [
   {
     name: "Your project",
     status: "Open",
+    statusHref: null,
     summary: "Have a problem worth exploring in the open? Propose it, and the lab can take it from question to tool.",
     note: null,
     link: { href: org, label: "Propose an idea" },

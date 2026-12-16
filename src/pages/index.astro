@@ -71,7 +71,14 @@ import { community, links, org, principles, projects, steps } from "../data/site
                 </div>
                 <div class="body">
                   <h3>
-                    {p.name} <span class={`status ${p.tile}`}>{p.status}</span>
+                    {p.name}{" "}
+                    {p.statusHref ? (
+                      <a class={`status ${p.tile}`} href={p.statusHref} aria-label={`${p.name} ${p.status}: releases and changelog`}>
+                        {p.status}
+                      </a>
+                    ) : (
+                      <span class={`status ${p.tile}`}>{p.status}</span>
+                    )}
                   </h3>
                   <p class="summary">{p.summary}</p>
                   {p.note && <p class="note">{p.note}</p>}
@@ -433,6 +440,14 @@ import { community, links, org, principles, projects, steps } from "../data/site
     border-radius: 999px;
     color: var(--muted);
     border: 1px solid var(--line-strong);
+  }
+
+  a.status {
+    text-decoration: none;
+  }
+
+  a.status:hover {
+    text-decoration: underline;
   }
 
   .status.ink {
