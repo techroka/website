@@ -75,9 +75,9 @@ const plot: Box[] = [
 export const projects = [
   {
     name: "QSafe",
-    status: "In development",
+    status: "v0.1.0",
     summary: "Post-quantum readiness for the systems you run. Inventories the cryptography on your hosts and flags what a quantum computer could break.",
-    note: "Self-assessment aid only. Not an official NACSA form, and not affiliated with or endorsed by NACSA.",
+    note: "Follows CyberSecurity Malaysia's PQC Migration Framework and MySEAL. Self-assessment aid only: not an official form, and not affiliated with or endorsed by any agency or regulator.",
     link: { href: links.qsafe, label: "Read the guide" },
     tile: "ink",
     art: grid,
